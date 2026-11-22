@@ -77,6 +77,8 @@ dependencies {
 
     shadow ('io.github.archipelagomw:Java-Client:[0.2.1]')
 
+    implementation fg.deobf("curse.maven:better-advancements-272515:2855035")
+
     implementation "com.github.Stuff691734:archipelago-lib:${archipelago_lib_version}"
     shadow "com.github.Stuff691734:archipelago-lib:${archipelago_lib_version}"
 }
