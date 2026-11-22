@@ -2,5 +2,7 @@
   "archipelago$PlayerAdvancementsMixin": "core/PlayerAdvancementsMixin.js",
   "archipelago$AdvancementsScreenMixin": "core/AdvancementsScreenMixin.js",
   "archipelago$AdvancementEntryGuiMixin": "core/AdvancementEntryGuiMixin.js",
-  "archipelago$DisplayInfoMixin": "core/DisplayInfoMixin.js"
+  "archipelago$DisplayInfoMixin": "core/DisplayInfoMixin.js",
+  "archipelago$BetterAdvancementsScreenMixin": "core/betterquesting/BetterAdvancementsScreenMixin.js",
+  "archipelago$BetterAdvancementEntryGuiMixin": "core/betterquesting/BetterAdvancementEntryGuiMixin.js"
 }
