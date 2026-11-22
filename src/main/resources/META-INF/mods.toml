@@ -28,3 +28,8 @@ mandatory = true
 versionRange = "${minecraft_version_range}"
 ordering = "NONE"
 side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+modId = "betteradvancements"
+mandatory = false
+side = "CLIENT"
