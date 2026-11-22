@@ -95,6 +95,7 @@ dependencies {
     implementation fg.deobf("curse.maven:ftb-quests-forge-289412:${ftb_quests_version}")
     implementation fg.deobf("curse.maven:ftb-library-forge-404465:3043999")
     implementation fg.deobf("curse.maven:item-filters-309674:3005432")
+    implementation fg.deobf("curse.maven:better-advancements-272515:2991082")
 
     implementation "org.spongepowered:mixin:0.8"
 
