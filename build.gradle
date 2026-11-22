@@ -80,6 +80,7 @@ dependencies {
     implementation "curse.maven:ftb-library-forge-404465:5583834"
     implementation "curse.maven:ftb-teams-forge-404468:5448371"
     implementation "curse.maven:architectury-api-419699:5786327"
+    implementation "curse.maven:better-advancements-272515:5511371"
 
     implementation "com.github.Stuff691734:archipelago-lib:${archipelago_lib_version}"
     additionalRuntimeClasspath "com.github.Stuff691734:archipelago-lib:${archipelago_lib_version}"
