@@ -101,6 +101,7 @@ dependencies {
     implementation fg.deobf("curse.maven:ftb-library-forge-404465:3133000")
     implementation fg.deobf("curse.maven:architectury-api-419699:3200651")
     implementation fg.deobf("curse.maven:item-filters-309674:3132233")
+    implementation fg.deobf("curse.maven:better-advancements-272515:3046617")
 
     minecraftLibrary "com.github.Stuff691734:archipelago-lib:${archipelago_lib_version}"
     shadow "com.github.Stuff691734:archipelago-lib:${archipelago_lib_version}"
