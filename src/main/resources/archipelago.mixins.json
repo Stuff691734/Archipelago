@@ -22,14 +22,14 @@
     "FTBQuests.quest.task.ObservationTaskAccessor",
     "FTBQuests.quest.task.StageTaskAccessor",
     "FTBQuests.quest.task.StatTaskAccessor",
-    "FTBQuests.quest.task.StructureTaskAccessor",
-    "betteradvancements.BetterAdvancementWidgetMixin"
+    "FTBQuests.quest.task.StructureTaskAccessor"
   ],
   "plugin": "net.stuff691734.archipelago.mixin.ArchipelagoMixinConfig",
   "client": [
     "AdvancementsScreenMixin",
     "AdvancementWidgetMixin",
-    "betteradvancements.BetterAdvancementsScreenMixin"
+    "betteradvancements.BetterAdvancementsScreenMixin",
+    "betteradvancements.BetterAdvancementWidgetMixin"
   ],
   "injectors": {
     "defaultRequire": 1
