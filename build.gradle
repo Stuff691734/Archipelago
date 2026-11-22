@@ -108,6 +108,7 @@ dependencies {
     implementation fg.deobf("curse.maven:ftb-library-forge-404465:7296748")
     implementation fg.deobf("curse.maven:ftb-teams-forge-404468:7499810")
     implementation fg.deobf("curse.maven:architectury-api-419699:5137938")
+    implementation fg.deobf("curse.maven:better-advancements-272515:8569648")
 
     minecraftLibrary "com.github.Stuff691734:archipelago-lib:${archipelago_lib_version}"
     jarJar (implementation "com.github.Stuff691734:archipelago-lib:[${archipelago_lib_version}]")
