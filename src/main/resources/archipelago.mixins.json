@@ -13,14 +13,14 @@
     "FTBQuests.net.MessageClaimAllRewardsMixin",
     "FTBQuests.net.MessageClaimRewardMixin",
     "FTBQuests.quest.PlayerDataMixin",
-    "FTBQuests.quest.QuestMixin",
-    "betteradvancements.BetterAdvancementWidgetMixin"
+    "FTBQuests.quest.QuestMixin"
   ],
   "plugin": "net.stuff691734.archipelago.mixin.ArchipelagoMixinConfig",
   "client": [
     "AdvancementEntryGuiMixin",
     "AdvancementsScreenMixin",
-    "betteradvancements.BetterAdvancementsScreenMixin"
+    "betteradvancements.BetterAdvancementsScreenMixin",
+    "betteradvancements.BetterAdvancementWidgetMixin"
   ],
   "injectors": {
     "defaultRequire": 1
