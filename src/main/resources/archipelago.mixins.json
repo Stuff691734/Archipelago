@@ -7,14 +7,14 @@
     "AdvancementVisibilityEvaluatorMixin",
     "PlayerAdvancementAccessor",
     "PlayerAdvancementsMixin",
-    "PlayerAdvancementsMixin$DataMixin",
-    "betteradvancements.BetterAdvancementWidgetMixin"
+    "PlayerAdvancementsMixin$DataMixin"
   ],
   "plugin": "net.stuff691734.archipelago.mixin.ArchipelagoMixinConfig",
   "client": [
     "AdvancementsScreenMixin",
     "AdvancementWidgetMixin",
-    "betteradvancements.BetterAdvancementsScreenMixin"
+    "betteradvancements.BetterAdvancementsScreenMixin",
+    "betteradvancements.BetterAdvancementWidgetMixin"
   ],
   "injectors": {
     "defaultRequire": 1
