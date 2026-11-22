@@ -15,12 +15,14 @@
     "FTBQuests.quest.QuestAccessor",
     "FTBQuests.quest.QuestMixin",
     "FTBQuests.quest.TeamDataMixin",
-    "FTBQuests.quest.task.StructureTaskAccessor"
+    "FTBQuests.quest.task.StructureTaskAccessor",
+    "betteradvancements.BetterAdvancementWidgetMixin"
   ],
   "plugin": "net.stuff691734.archipelago.mixin.ArchipelagoMixinConfig",
   "client": [
     "AdvancementsScreenMixin",
-    "AdvancementWidgetMixin"
+    "AdvancementWidgetMixin",
+    "betteradvancements.BetterAdvancementsScreenMixin"
   ],
   "injectors": {
     "defaultRequire": 1
