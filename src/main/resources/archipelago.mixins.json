@@ -5,14 +5,14 @@
   "compatibilityLevel": "JAVA_17",
   "mixins": [
     "PlayerAdvancementAccessor",
-    "PlayerAdvancementsMixin",
-    "betteradvancements.BetterAdvancementWidgetMixin"
+    "PlayerAdvancementsMixin"
   ],
   "plugin": "net.stuff691734.archipelago.mixin.ArchipelagoMixinConfig",
   "client": [
     "AdvancementWidgetMixin",
     "AdvancementsScreenMixin",
-    "betteradvancements.BetterAdvancementsScreenMixin"
+    "betteradvancements.BetterAdvancementsScreenMixin",
+    "betteradvancements.BetterAdvancementWidgetMixin"
   ],
   "injectors": {
     "defaultRequire": 1
