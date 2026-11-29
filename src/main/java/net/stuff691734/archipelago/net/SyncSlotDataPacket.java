@@ -31,17 +31,7 @@ public record SyncSlotDataPacket(Map<String, String> slotData) implements Custom
         public static void handle(SyncSlotDataPacket packet, IPayloadContext context) {
             context.enqueueWork(() -> {
                 Archipelago.LOGGER.info("Got archipelago slot data from server.");
-                Archipelago.slotData = new SlotData(
-                        packet.slotData.get("unlock_type"),
-                        packet.slotData.get("final_goal"),
-                        packet.slotData.get("activated_modules"),
-                        packet.slotData.get("advancement_check_difficulty"),
-                        packet.slotData.get("ftb_quest_check_shape"),
-                        packet.slotData.get("advancement_checks_give_items"),
-                        packet.slotData.get("quest_checks_give_rewards"),
-                        packet.slotData.get("death_link"),
-                        packet.slotData.get("roots_unlocked")
-                );
+                Archipelago.slotData = new SlotData(packet.slotData);
                 Archipelago.logic = Archipelago.logic.updateSlotData(Archipelago.slotData);
             });
         }

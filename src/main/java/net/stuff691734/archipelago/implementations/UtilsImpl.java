@@ -57,6 +57,11 @@ public class UtilsImpl implements UtilsInterface {
     }
 
     @Override
+    public boolean isBetterQuestingQuestId(String questName) {
+        return false;
+    }
+
+    @Override
     public void sendMessage(String s) {
         Component message = Component.literal(s);
         Archipelago.executeOnServer((server) -> {
