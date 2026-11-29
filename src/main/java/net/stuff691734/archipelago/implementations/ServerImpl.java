@@ -13,13 +13,11 @@ import net.stuff691734.archipelago.net.SyncSlotDataPacket;
 import net.stuff691734.archipelagoLib.Logic;
 import net.stuff691734.archipelagoLib.SlotData;
 import net.stuff691734.archipelagoLib.interfaces.AdvancementInterface;
+import net.stuff691734.archipelagoLib.interfaces.BetterQuestingInterface;
 import net.stuff691734.archipelagoLib.interfaces.FTBQuestsInterface;
 import net.stuff691734.archipelagoLib.interfaces.ServerInterface;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
+import java.util.*;
 import java.util.stream.Collectors;
 
 public class ServerImpl implements ServerInterface {
@@ -97,7 +95,17 @@ public class ServerImpl implements ServerInterface {
 
     @Override
     public List<FTBQuestsInterface> getAllFTBQuests() {
-        return new ArrayList<>();
+        return Collections.emptyList();
+    }
+
+    @Override
+    public Optional<BetterQuestingInterface> getBetterQuestingQuest(String questName) {
+        return Optional.empty();
+    }
+
+    @Override
+    public List<BetterQuestingInterface> getAllBetterQuestingQuests() {
+        return Collections.emptyList();
     }
 
     @Override
