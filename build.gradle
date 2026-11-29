@@ -77,7 +77,7 @@ dependencies {
 
     shadow ('io.github.archipelagomw:Java-Client:[0.2.1]')
 
-    implementation fg.deobf("curse.maven:better-advancements-272515:2855035")
+    implementation fg.deobf("curse.maven:better-advancements-272515:2855015")
 
     implementation "com.github.Stuff691734:archipelago-lib:${archipelago_lib_version}"
     shadow "com.github.Stuff691734:archipelago-lib:${archipelago_lib_version}"
@@ -92,7 +92,6 @@ shadowJar {
     relocate("org.apache.hc", "shadow.archipelago.org.apache.hc")
     relocate("io.github.archipelagomw", "shadow.archipelago.io.github.archipelagomw")
     relocate("com.google.gson", "shadow.archipelago.com.google.gson")
-    relocate("net.stuff691734.archipelagoLib", "shadow.archipelago.net.stuff691734.archipelagoLib")
     exclude 'META-INF/versions/**'
 }
 
