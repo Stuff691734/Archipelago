@@ -45,7 +45,7 @@ dependencies {
 
     shadow ('io.github.archipelagomw:Java-Client:[0.2.1]')
 
-    implementation "curse.maven:better-advancements-272515:2479513"
+    implementation "curse.maven:better-advancements-272515:2461913"
 
     implementation "com.github.Stuff691734:archipelago-lib:${archipelago_lib_version}"
     shadow "com.github.Stuff691734:archipelago-lib:${archipelago_lib_version}"
