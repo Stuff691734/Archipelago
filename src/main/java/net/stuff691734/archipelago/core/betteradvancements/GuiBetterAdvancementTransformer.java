@@ -1,8 +1,6 @@
 package net.stuff691734.archipelago.core.betteradvancements;
 
 import net.minecraft.launchwrapper.IClassTransformer;
-import net.minecraftforge.fml.common.ObfuscationReflectionHelper;
-import net.minecraftforge.fml.common.asm.transformers.deobf.FMLDeobfuscatingRemapper;
 import org.objectweb.asm.ClassReader;
 import org.objectweb.asm.ClassWriter;
 import org.objectweb.asm.tree.*;
@@ -29,8 +27,6 @@ public class GuiBetterAdvancementTransformer implements IClassTransformer {
 
         // find method
         classNode.methods.forEach((method) -> {
-            ObfuscationReflectionHelper a;
-            FMLDeobfuscatingRemapper b;
             // GuiBetterAdvancement.draw
             if (method.name.equals("draw")) {
                 AbstractInsnNode drawSetHiddenTarget = null;

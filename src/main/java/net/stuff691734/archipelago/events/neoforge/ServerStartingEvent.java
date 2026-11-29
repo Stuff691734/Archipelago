@@ -1,6 +1,5 @@
 package net.stuff691734.archipelago.events.neoforge;
 
-import io.github.archipelagomw.flags.ItemsHandling;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.event.FMLServerStartingEvent;
 import net.stuff691734.archipelago.Archipelago;

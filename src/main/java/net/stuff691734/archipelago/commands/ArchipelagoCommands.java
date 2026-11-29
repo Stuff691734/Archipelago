@@ -6,13 +6,10 @@ import net.minecraft.command.ICommandSender;
 import net.minecraft.command.WrongUsageException;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.math.BlockPos;
-import net.minecraftforge.fml.common.Loader;
 import net.stuff691734.archipelago.Archipelago;
 import net.stuff691734.archipelago.implementations.ContextImpl;
-import net.stuff691734.archipelago.implementations.ServerImpl;
 
 import javax.annotation.Nullable;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 
