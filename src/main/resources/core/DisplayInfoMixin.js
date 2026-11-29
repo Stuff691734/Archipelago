@@ -1,5 +1,5 @@
 var Opcodes = Java.type('org.objectweb.asm.Opcodes');
-
+var ASMAPI = Java.type('net.minecraftforge.coremod.api.ASMAPI');
 
 var MethodNode = Java.type('org.objectweb.asm.tree.MethodNode');
 var InsnList = Java.type('org.objectweb.asm.tree.InsnList');
@@ -36,7 +36,7 @@ function archipelago$getIcon() {
     var instructions = new InsnList();
 
     instructions.add(new VarInsnNode(ALOAD, 0));
-    instructions.add(new FieldInsnNode(GETFIELD, "net/minecraft/advancements/DisplayInfo", "icon", "Lnet/minecraft/item/ItemStack;"));
+    instructions.add(new FieldInsnNode(GETFIELD, "net/minecraft/advancements/DisplayInfo", ASMAPI.mapField("field_192301_b" /* DisplayIcon.icon */) , "Lnet/minecraft/item/ItemStack;"));
     instructions.add(new InsnNode(ARETURN));
 
     method.instructions.add(instructions);

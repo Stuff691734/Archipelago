@@ -23,6 +23,7 @@ var IFNE = Opcodes.IFNE;
 var ICONST_1 = Opcodes.ICONST_1;
 var CHECKCAST = Opcodes.CHECKCAST;
 var ICONST_0 = Opcodes.ICONST_0;
+var SWAP = Opcodes.SWAP;
 
 
 function initializeCoreMod() {
@@ -34,13 +35,11 @@ function initializeCoreMod() {
             },
             "transformer": function(classNode) {
                 classNode.methods.forEach(function (method) {
-                    // AdvancementsEntryGui.draw
-                    if (method.name.equals(ASMAPI.mapMethod("func_191817_b"))) {
+                    if (method.name.equals("draw" /* BetterAdvancementEntryGui.draw */)) {
                         var drawSetHiddenTarget = null;
                         for (var iterator = method.instructions.iterator(); iterator.hasNext();) {
                             var node = iterator.next();
-                            // DisplayInfo.isHidden
-                            if (node.getOpcode() === INVOKEVIRTUAL && node.name.equals(ASMAPI.mapMethod("func_193224_j"))) {
+                            if (node.getOpcode() === INVOKEVIRTUAL && node.name.equals(ASMAPI.mapMethod("func_193224_j" /* DisplayInfo.isHidden */))) {
                                 drawSetHiddenTarget = node;
                             }
                         }
@@ -50,13 +49,11 @@ function initializeCoreMod() {
                         }
                     }
 
-                    // AdvancmentsEntryGui.isMouseOver
-                    if (method.name.equals(ASMAPI.mapMethod("func_191816_c"))) {
+                    if (method.name.equals("isMouseOver" /* BetterAdvancementEntryGui.isMouseOver */)) {
                         var isMouseOverSetHiddenTarget = null;
                         for (var iterator = method.instructions.iterator(); iterator.hasNext();) {
                             var node = iterator.next();
-                            // DisplayInfo.isHidden
-                            if (node.getOpcode() === INVOKEVIRTUAL && node.name.equals(ASMAPI.mapMethod("func_193224_j"))) {
+                            if (node.getOpcode() === INVOKEVIRTUAL && node.name.equals(ASMAPI.mapMethod("func_193224_j" /* DisplayInfo.isHidden */))) {
                                 isMouseOverSetHiddenTarget = node;
                             }
                         }
@@ -66,14 +63,12 @@ function initializeCoreMod() {
                         }
                     }
 
-                    // AdvancmentsEntryGui.drawConnectivity
-                    if (method.name.equals(ASMAPI.mapMethod("func_191819_a"))) {
+                    if (method.name.equals("drawConnectivity" /* BetterAdvancementEntryGui.drawConnectivity */)) {
                         var drawConnectivityTarget = null;
                         for (var iterator = method.instructions.iterator(); iterator.hasNext();) {
                             var node = iterator.next();
-                            // this.parent
                             // only for first one
-                            if (drawConnectivityTarget == null && node.getOpcode() === GETFIELD && node.name.equals(ASMAPI.mapField("field_191834_l"))) {
+                            if (drawConnectivityTarget == null && node.getOpcode() === GETFIELD && node.name.equals("parent" /* BetterAdvancementEntryGui.parent */)) {
                                 drawConnectivityTarget = node;
                             }
                         }
@@ -115,8 +110,7 @@ function DrawConnectivitySetHidden() {
     var instructions = new InsnList();
 
     instructions.add(new FieldInsnNode(GETSTATIC, "net/stuff691734/archipelago/Archipelago", "logic", "Lnet/stuff691734/archipelagoLib/Logic;"));
-    instructions.add(new VarInsnNode(ALOAD, 0));
-    instructions.add(new FieldInsnNode(GETFIELD, "betteradvancements/gui/BetterAdvancementEntryGui", "parent", "Lbetteradvancements/gui/BetterAdvancementEntryGui;"));
+    instructions.add(new InsnNode(SWAP));
     instructions.add(new TypeInsnNode(NEW, "net/stuff691734/archipelago/implementations/AdvancementImpl"));
     instructions.add(new InsnNode(DUP));
     instructions.add(new VarInsnNode(ALOAD, 0));
