@@ -7,19 +7,18 @@ import net.minecraftforge.network.PacketDistributor;
 import net.stuff691734.archipelago.Archipelago;
 import net.stuff691734.archipelago.ArchipelagoPacketHandler;
 import net.stuff691734.archipelago.ArchipelagoPersistentState;
+import net.stuff691734.archipelago.ftbquests.implementations.FTBQuestsImplMethods;
 import net.stuff691734.archipelago.net.GetCheckPacket;
 import net.stuff691734.archipelago.net.StartSyncChecksPacket;
 import net.stuff691734.archipelago.net.SyncSlotDataPacket;
 import net.stuff691734.archipelagoLib.Logic;
 import net.stuff691734.archipelagoLib.SlotData;
 import net.stuff691734.archipelagoLib.interfaces.AdvancementInterface;
+import net.stuff691734.archipelagoLib.interfaces.BetterQuestingInterface;
 import net.stuff691734.archipelagoLib.interfaces.FTBQuestsInterface;
 import net.stuff691734.archipelagoLib.interfaces.ServerInterface;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
+import java.util.*;
 import java.util.stream.Collectors;
 
 public class ServerImpl implements ServerInterface {
@@ -91,13 +90,28 @@ public class ServerImpl implements ServerInterface {
 
     @Override
     public Optional<FTBQuestsInterface> getFTBQuest(String questName) {
-        Archipelago.LOGGER.error("ran ServerImpl getFTBQuest, this should not happen.");
+        if (this.isModLoaded("ftbquests")) {
+            return FTBQuestsImplMethods.getFTBQuest(questName);
+        }
         return Optional.empty();
     }
 
     @Override
     public List<FTBQuestsInterface> getAllFTBQuests() {
-        return new ArrayList<>();
+        if (this.isModLoaded("ftbquests")) {
+            return FTBQuestsImplMethods.getAllFTBQuests();
+        }
+        return Collections.emptyList();
+    }
+
+    @Override
+    public Optional<BetterQuestingInterface> getBetterQuestingQuest(String questName) {
+        return Optional.empty();
+    }
+
+    @Override
+    public List<BetterQuestingInterface> getAllBetterQuestingQuests() {
+        return Collections.emptyList();
     }
 
     @Override

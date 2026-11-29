@@ -12,8 +12,10 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.fml.ModList;
 import net.stuff691734.archipelago.Archipelago;
 import net.stuff691734.archipelago.ArchipelagoPersistentState;
+import net.stuff691734.archipelago.ftbquests.implementations.FTBQuestsImplMethods;
 import net.stuff691734.archipelagoLib.interfaces.AdvancementInterface;
 import net.stuff691734.archipelagoLib.interfaces.ServerInterface;
 import net.stuff691734.archipelagoLib.interfaces.UtilsInterface;
@@ -51,6 +53,14 @@ public class UtilsImpl implements UtilsInterface {
 
     @Override
     public boolean isQuestId(String s) {
+        if (ModList.get().isLoaded("ftbquests")) {
+            return FTBQuestsImplMethods.isQuestId(s);
+        }
+        return false;
+    }
+
+    @Override
+    public boolean isBetterQuestingQuestId(String questName) {
         return false;
     }
 
