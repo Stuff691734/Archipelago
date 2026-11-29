@@ -29,19 +29,17 @@ function initializeCoreMod() {
             "transformer": function(classNode) {
                 classNode.methods.forEach(function (method) {
                     // AdvancementsScreen.rootAdvancementAdded
-                    if (method.name.equals(ASMAPI.mapMethod("func_191931_a"))) {
+                    if (method.name.equals(ASMAPI.mapMethod("func_191931_a" /* BetterAdvancementsScreen.func_191931_a */))) {
                         var avoidAddingEmptyPagesTarget = null;
                         for (var iterator = method.instructions.iterator(); iterator.hasNext();) {
                             var node = iterator.next();
 
-                            // AdvancementTabGui.create
-                            if (node.getOpcode() === INVOKESTATIC && node.name.equals(ASMAPI.mapMethod("func_193936_a"))) {
+                            if (node.getOpcode() === INVOKESTATIC && node.name.equals("create" /* BetterAdvancementTabGui.create */)) {
                                 avoidAddingEmptyPagesTarget = node;
                             }
                         }
                         if (avoidAddingEmptyPagesTarget != null) {
                             method.instructions.insert(avoidAddingEmptyPagesTarget, showAdvancementPage());
-
                         }
                     }
 
