@@ -18,10 +18,7 @@ import net.stuff691734.archipelagoLib.interfaces.BetterQuestingInterface;
 import net.stuff691734.archipelagoLib.interfaces.FTBQuestsInterface;
 import net.stuff691734.archipelagoLib.interfaces.ServerInterface;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
+import java.util.*;
 
 public class ServerImpl implements ServerInterface {
     private final MinecraftServer server;
@@ -96,7 +93,7 @@ public class ServerImpl implements ServerInterface {
 
     @Override
     public List<FTBQuestsInterface> getAllFTBQuests() {
-        return new ArrayList<>();
+        return Collections.emptyList();
     }
 
     @Override
