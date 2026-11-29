@@ -1,6 +1,8 @@
 package net.stuff691734.archipelago.core;
 
 import net.minecraftforge.fml.relauncher.IFMLLoadingPlugin;
+import net.stuff691734.archipelago.core.betteradvancements.GuiBetterAdvancementTransformer;
+import net.stuff691734.archipelago.core.betteradvancements.GuiScreenBetterAdvancementsTransformer;
 
 import javax.annotation.Nullable;
 import java.util.Map;
@@ -18,6 +20,9 @@ public class ArchipelagoCorePlugin implements IFMLLoadingPlugin {
                 GuiScreenAdvancementsTransformer.class.getName(),
                 DisplayInfoTransformer.class.getName(),
                 JsonToNBTTransformer.class.getName(),
+
+                GuiBetterAdvancementTransformer.class.getName(),
+                GuiScreenBetterAdvancementsTransformer.class.getName()
         };
     }
 
