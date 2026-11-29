@@ -22,28 +22,17 @@ public class SyncSlotDataPacket implements CustomPacketPayload {
 
     public SyncSlotDataPacket(FriendlyByteBuf friendlyByteBuf) {
         this.slotData = new HashMap<>();
-        slotData.put("unlock_type", friendlyByteBuf.readUtf());
-        slotData.put("final_goal", friendlyByteBuf.readUtf());
-        slotData.put("activated_modules", friendlyByteBuf.readUtf());
-        slotData.put("advancement_check_difficulty", friendlyByteBuf.readUtf());
-        slotData.put("ftb_quest_check_shape", friendlyByteBuf.readUtf());
-        slotData.put("advancement_checks_give_items", friendlyByteBuf.readUtf());
-        slotData.put("quest_checks_give_rewards", friendlyByteBuf.readUtf());
-        slotData.put("death_link", friendlyByteBuf.readUtf());
-        slotData.put("roots_unlocked", friendlyByteBuf.readUtf());
+        while (friendlyByteBuf.readableBytes() != 0) {
+            slotData.put(friendlyByteBuf.readUtf(), friendlyByteBuf.readUtf());
+        }
     }
 
     @Override
     public void write(FriendlyByteBuf buffer) {
-        buffer.writeUtf(slotData.get("unlock_type"));
-        buffer.writeUtf(slotData.get("final_goal"));
-        buffer.writeUtf(slotData.get("activated_modules"));
-        buffer.writeUtf(slotData.get("advancement_check_difficulty"));
-        buffer.writeUtf(slotData.get("ftb_quest_check_shape"));
-        buffer.writeUtf(slotData.get("advancement_checks_give_items"));
-        buffer.writeUtf(slotData.get("quest_checks_give_rewards"));
-        buffer.writeUtf(slotData.get("death_link"));
-        buffer.writeUtf(slotData.get("roots_unlocked"));
+        for (Map.Entry<String, String> entry : slotData.entrySet()) {
+                buffer.writeUtf(entry.getKey());
+                buffer.writeUtf(entry.getValue());
+            }
     }
 
     @Override
@@ -55,17 +44,7 @@ public class SyncSlotDataPacket implements CustomPacketPayload {
         public static void handle(SyncSlotDataPacket packet, PlayPayloadContext context) {
             context.workHandler().submitAsync(() -> {
                 Archipelago.LOGGER.info("Got archipelago slot data from server.");
-                Archipelago.slotData = new SlotData(
-                        packet.slotData.get("unlock_type"),
-                        packet.slotData.get("final_goal"),
-                        packet.slotData.get("activated_modules"),
-                        packet.slotData.get("advancement_check_difficulty"),
-                        packet.slotData.get("ftb_quest_check_shape"),
-                        packet.slotData.get("advancement_checks_give_items"),
-                        packet.slotData.get("quest_checks_give_rewards"),
-                        packet.slotData.get("death_link"),
-                        packet.slotData.get("roots_unlocked")
-                );
+                Archipelago.slotData = new SlotData(packet.slotData);
                 Archipelago.logic = Archipelago.logic.updateSlotData(Archipelago.slotData);
             });
         }
