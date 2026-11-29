@@ -47,6 +47,7 @@ dependencies {
 
     implementation "curse.maven:better-questing-238856:2467353"
     implementation "curse.maven:better-questing-standard-expansion-238857:2467361"
+    implementation "curse.maven:better-advancements-272515:2479513"
 
     implementation "com.github.Stuff691734:archipelago-lib:${archipelago_lib_version}"
     shadow "com.github.Stuff691734:archipelago-lib:${archipelago_lib_version}"
