@@ -1,22 +1,15 @@
 package net.stuff691734.archipelago.ftbquests.implementations;
 
 import dev.ftb.mods.ftbquests.quest.*;
-import net.minecraft.server.MinecraftServer;
 import net.stuff691734.archipelago.Archipelago;
-import net.stuff691734.archipelago.implementations.ServerImpl;
 import net.stuff691734.archipelagoLib.interfaces.FTBQuestsInterface;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-public class FTBServerImpl extends ServerImpl {
-    public FTBServerImpl(MinecraftServer server) {
-        super(server);
-    }
-
-    @Override
-    public Optional<FTBQuestsInterface> getFTBQuest(String questName) {
+public class FTBQuestsImplMethods {
+    public static Optional<FTBQuestsInterface> getFTBQuest(String questName) {
         long id;
         try {
             id = Long.parseLong(questName, 16);
@@ -31,8 +24,7 @@ public class FTBServerImpl extends ServerImpl {
         return Optional.empty();
     }
 
-    @Override
-    public List<FTBQuestsInterface> getAllFTBQuests() {
+    public static List<FTBQuestsInterface> getAllFTBQuests() {
         List<FTBQuestsInterface> list = new ArrayList<>();
         for (ChapterGroup chapterGroup : ServerQuestFile.INSTANCE.getChapterGroups()) {
             for (Chapter chapter : chapterGroup.getChapters()) {
@@ -42,5 +34,16 @@ public class FTBServerImpl extends ServerImpl {
             }
         }
         return list;
+    }
+
+    public static boolean isQuestId(String questId) {
+        long id;
+        try {
+            id = Long.parseLong(questId, 16);
+        } catch (NumberFormatException exception) {
+            Archipelago.LOGGER.error("Unable to parse quest: {}", questId);
+            return false;
+        }
+        return ServerQuestFile.INSTANCE.get(id) != null;
     }
 }
