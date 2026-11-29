@@ -1,6 +1,5 @@
 package net.stuff691734.archipelago.events.neoforge;
 
-import io.github.archipelagomw.events.ReceiveItemEvent;
 import io.github.archipelagomw.parts.NetworkItem;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.server.MinecraftServer;

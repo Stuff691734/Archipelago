@@ -1,6 +1,5 @@
 package net.stuff691734.archipelago.events.neoforge;
 
-
 import net.minecraftforge.fml.common.eventhandler.EventBus;
 
 public class ForgeEvents {
