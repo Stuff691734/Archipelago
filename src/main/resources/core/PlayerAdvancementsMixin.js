@@ -52,19 +52,16 @@ function initializeCoreMod() {
             },
             "transformer": function(classNode) {
                 classNode.methods.forEach(function (method) {
-                    // PlayerAdvancements.load
-                	if (method.name.equals(ASMAPI.mapMethod("func_192740_f"))) {
+                	if (method.name.equals(ASMAPI.mapMethod("func_192740_f" /* PlayerAdvancements.load */))) {
                 	    var showAllAdvancementsTarget = null;
                 	    var loadAllAdvancementsTarget = null;
                 	    for (var iterator = method.instructions.iterator(); iterator.hasNext();) {
                             var node = iterator.next();
-                            // PlayerAdvancement.startProgress
-                            if (node.getOpcode() === INVOKESPECIAL && node.name.equals(ASMAPI.mapMethod("func_192743_a"))) {
+                            if (node.getOpcode() === INVOKESPECIAL && node.name.equals(ASMAPI.mapMethod("func_192743_a" /* PlayerAdvancement.startProgress */))) {
                                 showAllAdvancementsTarget = node;
                             }
 
-                            // Map.entrySet
-                            if (node.getOpcode() === INVOKEINTERFACE && node.name.equals("entrySet")) {
+                            if (node.getOpcode() === INVOKEINTERFACE && node.name.equals("entrySet" /* Map.entrySet (untranslated) */)) {
                                 loadAllAdvancementsTarget = node;
                             }
                 	    }
@@ -77,13 +74,11 @@ function initializeCoreMod() {
 
                         method.instructions.insert(loadAdvancementsOnFirstJoin())
                 	}
-                    // PlayerAdvancements.shouldBeVisible
-                    if (method.name.equals(ASMAPI.mapMethod("func_192738_c"))) {
+                    if (method.name.equals(ASMAPI.mapMethod("func_192738_c" /* PlayerAdvancements.shouldBeVisible */))) {
                         // inserts at start of instructions
                         method.instructions.insert(shouldBeVisible());
                     }
-                    // PlayerAdvancements.grantCriterion
-                    if (method.name.equals(ASMAPI.mapMethod("func_192750_a"))) {
+                    if (method.name.equals(ASMAPI.mapMethod("func_192750_a" /* PlayerAdvancements.grantCriterion */))) {
                         var sendArchipelagoAdvancementTarget = null;
                         for (var iterator = method.instructions.iterator(); iterator.hasNext();) {
                             var node = iterator.next();
@@ -92,8 +87,7 @@ function initializeCoreMod() {
                                 sendArchipelagoAdvancementTarget = node;
                             }
 
-                            // AdvancementProgress.isDone
-                            if (node.getOpcode() === INVOKEVIRTUAL && node.name.equals(ASMAPI.mapMethod("func_192105_a"))) {
+                            if (node.getOpcode() === INVOKEVIRTUAL && node.name.equals(ASMAPI.mapMethod("func_192105_a" /* AdvancementProgress.isDone */))) {
                                 method.instructions.insert(node, preventAdvancement());
                             }
                         }
@@ -120,10 +114,10 @@ function archipelago$lambda$loadAllAdvancements$0() {
     var instructions = new InsnList();
     instructions.add(new VarInsnNode(ALOAD, 1));
     instructions.add(new VarInsnNode(ALOAD, 2));
-    instructions.add(new MethodInsnNode(INVOKEVIRTUAL, "net/minecraft/advancements/Advancement", "getId", "()Lnet/minecraft/util/ResourceLocation;", false));
+    instructions.add(new MethodInsnNode(INVOKEVIRTUAL, "net/minecraft/advancements/Advancement", ASMAPI.mapMethod("func_192067_g" /* Advancement.getId */), "()Lnet/minecraft/util/ResourceLocation;", false));
     instructions.add(new VarInsnNode(ALOAD, 0));
     instructions.add(new VarInsnNode(ALOAD, 2));
-    instructions.add(new MethodInsnNode(INVOKEVIRTUAL, "net/minecraft/advancements/PlayerAdvancements", "getProgress", "(Lnet/minecraft/advancements/Advancement;)Lnet/minecraft/advancements/AdvancementProgress;", false));
+    instructions.add(new MethodInsnNode(INVOKEVIRTUAL, "net/minecraft/advancements/PlayerAdvancements", ASMAPI.mapMethod("func_192747_a" /* PlayerAdvancements.getProgress */), "(Lnet/minecraft/advancements/Advancement;)Lnet/minecraft/advancements/AdvancementProgress;", false));
     instructions.add(new MethodInsnNode(INVOKEINTERFACE, "java/util/Map", "putIfAbsent", "(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;", true));
     instructions.add(new InsnNode(POP));
 
@@ -138,14 +132,14 @@ function showAllAdvancements() {
     var instructions = new InsnList();
 
     instructions.add(new VarInsnNode(ALOAD, 0));
-    instructions.add(new FieldInsnNode(GETFIELD, "net/minecraft/advancements/PlayerAdvancements", "progressChanged", "Ljava/util/Set;"));
+    instructions.add(new FieldInsnNode(GETFIELD, "net/minecraft/advancements/PlayerAdvancements", ASMAPI.mapField("field_192761_i" /* PlayerAdvancements.progressChanged */), "Ljava/util/Set;"));
     instructions.add(new VarInsnNode(ALOAD, 8));
     instructions.add(new MethodInsnNode(INVOKEINTERFACE, "java/util/Set", "add", "(Ljava/lang/Object;)Z", true));
     instructions.add(new InsnNode(POP));
 
     instructions.add(new VarInsnNode(ALOAD, 0));
     instructions.add(new VarInsnNode(ALOAD, 8));
-    instructions.add(new MethodInsnNode(INVOKESPECIAL, "net/minecraft/advancements/PlayerAdvancements", "ensureVisibility", "(Lnet/minecraft/advancements/Advancement;)V", false));
+    instructions.add(new MethodInsnNode(INVOKESPECIAL, "net/minecraft/advancements/PlayerAdvancements", ASMAPI.mapMethod("func_192742_b" /* PlayerAdvancements.ensureVisibility */), "(Lnet/minecraft/advancements/Advancement;)V", false));
 
     return instructions;
 }
@@ -158,8 +152,8 @@ function loadAllAdvancements() {
     instructions.add(new JumpInsnNode(IFNULL, L1));
 
     instructions.add(new MethodInsnNode(INVOKESTATIC, "net/stuff691734/archipelago/Archipelago", "getServer", "()Lnet/minecraft/server/MinecraftServer;", false));
-    instructions.add(new MethodInsnNode(INVOKEVIRTUAL, "net/minecraft/server/MinecraftServer", "getAdvancementManager", "()Lnet/minecraft/advancements/AdvancementManager;", false));
-    instructions.add(new MethodInsnNode(INVOKEVIRTUAL, "net/minecraft/advancements/AdvancementManager", "getAllAdvancements", "()Ljava/util/Collection;"));
+    instructions.add(new MethodInsnNode(INVOKEVIRTUAL, "net/minecraft/server/MinecraftServer", ASMAPI.mapMethod("func_191949_aK" /* MinecraftServer.getAdvancementManager */), "()Lnet/minecraft/advancements/AdvancementManager;", false));
+    instructions.add(new MethodInsnNode(INVOKEVIRTUAL, "net/minecraft/advancements/AdvancementManager", ASMAPI.mapMethod("func_195438_b" /* AdvancementManager.getAllAdvancements */), "()Ljava/util/Collection;", false));
     instructions.add(new InsnNode(SWAP));
     instructions.add(new VarInsnNode(ALOAD, 0));
     instructions.add(new InsnNode(SWAP));
@@ -207,8 +201,8 @@ function sendArchipelagoAdvancement() {
 
     instructions.add(new VarInsnNode(ALOAD, 0));
     instructions.add(new VarInsnNode(ALOAD, 1));
-    instructions.add(new MethodInsnNode(INVOKEVIRTUAL, "net/minecraft/advancements/PlayerAdvancements", "getProgress", "(Lnet/minecraft/advancements/Advancement;)Lnet/minecraft/advancements/AdvancementProgress;", false));
-    instructions.add(new MethodInsnNode(INVOKEVIRTUAL, "net/minecraft/advancements/AdvancementProgress", "isDone", "()Z", false));
+    instructions.add(new MethodInsnNode(INVOKEVIRTUAL, "net/minecraft/advancements/PlayerAdvancements", ASMAPI.mapMethod("func_192747_a" /* PlayerAdvancements.getProgress */), "(Lnet/minecraft/advancements/Advancement;)Lnet/minecraft/advancements/AdvancementProgress;", false));
+    instructions.add(new MethodInsnNode(INVOKEVIRTUAL, "net/minecraft/advancements/AdvancementProgress", ASMAPI.mapMethod("func_192105_a" /* AdvancementProgress.isDone */), "()Z", false));
 
     var L1 = new LabelNode();
 
@@ -223,7 +217,7 @@ function sendArchipelagoAdvancement() {
     instructions.add(new FieldInsnNode(GETSTATIC, "net/stuff691734/archipelago/Archipelago", "client", "Lnet/stuff691734/archipelagoLib/archipelagoClient/ArchipelagoClient;"));
     instructions.add(new FieldInsnNode(GETSTATIC, "net/stuff691734/archipelagoLib/CheckType", "ADVANCEMENT", "Lnet/stuff691734/archipelagoLib/CheckType;"));
     instructions.add(new VarInsnNode(ALOAD, 1));
-    instructions.add(new MethodInsnNode(INVOKEVIRTUAL, "net/minecraft/advancements/Advancement", "getId", "()Lnet/minecraft/util/ResourceLocation;", false));
+    instructions.add(new MethodInsnNode(INVOKEVIRTUAL, "net/minecraft/advancements/Advancement", ASMAPI.mapMethod("func_192067_g" /* Advancement.getId */), "()Lnet/minecraft/util/ResourceLocation;", false));
     instructions.add(new MethodInsnNode(INVOKEVIRTUAL, "net/minecraft/util/ResourceLocation", "toString", "()Ljava/lang/String;", false));
     instructions.add(new MethodInsnNode(INVOKEVIRTUAL, "net/stuff691734/archipelagoLib/CheckType", "addPrefix", "(Ljava/lang/String;)Ljava/lang/String;", false));
     instructions.add(new MethodInsnNode(INVOKEVIRTUAL, "net/stuff691734/archipelagoLib/archipelagoClient/ArchipelagoClient", "sendCheck", "(Ljava/lang/String;)V", false));
@@ -258,7 +252,7 @@ function archipelago$ensureVisibility() {
     var instructions = new InsnList();
     instructions.add(new VarInsnNode(ALOAD, 0));
     instructions.add(new VarInsnNode(ALOAD, 1));
-    instructions.add(new MethodInsnNode(INVOKESPECIAL, "net/minecraft/advancements/PlayerAdvancements", "ensureVisibility", "(Lnet/minecraft/advancements/Advancement;)V", false));
+    instructions.add(new MethodInsnNode(INVOKESPECIAL, "net/minecraft/advancements/PlayerAdvancements", ASMAPI.mapMethod("func_192742_b" /* PlayerAdvancements.ensureVisibility */), "(Lnet/minecraft/advancements/Advancement;)V", false));
     instructions.add(new InsnNode(RETURN));
 
     method.instructions.add(instructions);
@@ -270,12 +264,12 @@ function loadAdvancementsOnFirstJoin() {
     var instructions = new InsnList();
 
     instructions.add(new VarInsnNode(ALOAD, 0));
-    instructions.add(new FieldInsnNode(GETFIELD, "net/minecraft/advancements/PlayerAdvancements", "progressFile", "Ljava/io/File;"));
+    instructions.add(new FieldInsnNode(GETFIELD, "net/minecraft/advancements/PlayerAdvancements", ASMAPI.mapField("field_192757_e" /* PlayerAdvancements.progressFile */), "Ljava/io/File;"));
     instructions.add(new MethodInsnNode(INVOKEVIRTUAL, "java/io/File", "isFile", "()Z", false));
     var L1 = new LabelNode();
     instructions.add(new JumpInsnNode(IFNE, L1));
     instructions.add(new VarInsnNode(ALOAD, 0));
-    instructions.add(new MethodInsnNode(INVOKEVIRTUAL, "net/minecraft/advancements/PlayerAdvancements", "save", "()V", false));
+    instructions.add(new MethodInsnNode(INVOKEVIRTUAL, "net/minecraft/advancements/PlayerAdvancements", ASMAPI.mapMethod("func_192749_b" /* PlayerAdvancements.save */), "()V", false));
     instructions.add(L1);
 
     return instructions;

@@ -28,14 +28,11 @@ function initializeCoreMod() {
             },
             "transformer": function(classNode) {
                 classNode.methods.forEach(function (method) {
-                    // AdvancementsScreen.rootAdvancementAdded
-                    if (method.name.equals(ASMAPI.mapMethod("func_191931_a"))) {
+                    if (method.name.equals(ASMAPI.mapMethod("func_191931_a" /* AdvancementsScreen.rootAdvancementAdded */))) {
                         var avoidAddingEmptyPagesTarget = null;
                         for (var iterator = method.instructions.iterator(); iterator.hasNext();) {
                             var node = iterator.next();
-
-                            // AdvancementTabGui.create
-                            if (node.getOpcode() === INVOKESTATIC && node.name.equals(ASMAPI.mapMethod("func_193936_a"))) {
+                            if (node.getOpcode() === INVOKESTATIC && node.name.equals(ASMAPI.mapMethod("func_193936_a" /* AdvancementTabGui.create */))) {
                                 avoidAddingEmptyPagesTarget = node;
                             }
                         }
