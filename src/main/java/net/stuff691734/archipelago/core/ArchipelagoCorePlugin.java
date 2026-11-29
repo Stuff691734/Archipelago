@@ -4,6 +4,8 @@ import net.minecraftforge.fml.relauncher.IFMLLoadingPlugin;
 import net.stuff691734.archipelago.core.BetterQuesting.PanelButtonQuestTransformer;
 import net.stuff691734.archipelago.core.BetterQuesting.QuestInstanceTransformer;
 import net.stuff691734.archipelago.core.FTBQuests.*;
+import net.stuff691734.archipelago.core.betteradvancements.GuiBetterAdvancementTransformer;
+import net.stuff691734.archipelago.core.betteradvancements.GuiScreenBetterAdvancementsTransformer;
 
 import javax.annotation.Nullable;
 import java.util.Map;
@@ -30,7 +32,10 @@ public class ArchipelagoCorePlugin implements IFMLLoadingPlugin {
                 PanelViewQuestTransformer.class.getName(),
 
                 QuestInstanceTransformer.class.getName(),
-                PanelButtonQuestTransformer.class.getName()
+                PanelButtonQuestTransformer.class.getName(),
+
+                GuiBetterAdvancementTransformer.class.getName(),
+                GuiScreenBetterAdvancementsTransformer.class.getName()
         };
     }
 
