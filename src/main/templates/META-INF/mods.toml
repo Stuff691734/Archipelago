@@ -17,26 +17,20 @@ description = '''${mod_description}'''
 config = "${mod_id}.mixins.json"
 [[dependencies."${mod_id}"]]
 modId = "neoforge"
-type = "required"
+mandatory = true
 versionRange = "${neo_version_range}"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies."${mod_id}"]]
 modId = "minecraft"
-type = "required"
+mandatory = true
 versionRange = "${minecraft_version_range}"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies."${mod_id}"]]
-modId = "ftbquests"
-type = "optional"
-versionRange = "${ftb_quests_version}"
-ordering = "NONE"
-side = "BOTH"
-
-[[dependencies."${mod_id}"]]
 modId = "betteradvancements"
-type = "optional"
+mandatory = false
 side = "CLIENT"
+versionRange = "*" # is this not the default????
