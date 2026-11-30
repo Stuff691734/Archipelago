@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 
 @Mixin(BetterAdvancementsScreen.class)
 public class BetterAdvancementsScreenMixin {
-    @Redirect(method = "rootAdvancementAdded", at = @At(value = "INVOKE", target = "Lbetteradvancements/gui/BetterAdvancementTabGui;create(Lnet/minecraft/client/Minecraft;Lbetteradvancements/gui/BetterAdvancementsScreen;ILnet/minecraft/advancements/Advancement;II)Lbetteradvancements/gui/BetterAdvancementTabGui;"))
+    @Redirect(method = "rootAdvancementAdded", at = @At(value = "INVOKE", target = "Lbetteradvancements/gui/BetterAdvancementTabGui;create(Lnet/minecraft/client/Minecraft;Lbetteradvancements/gui/BetterAdvancementsScreen;ILnet/minecraft/advancements/Advancement;II)Lbetteradvancements/gui/BetterAdvancementTabGui;"), remap = false)
     public BetterAdvancementTabGui avoidAddingEmptyPages(Minecraft minecraft, BetterAdvancementsScreen screen, int index, Advancement advancement, int width, int height) {
         return Archipelago.logic.isTabDrawn(
                 BetterAdvancementTabGui.create(minecraft, screen, index, advancement, width, height),
