@@ -32,7 +32,7 @@ side = "BOTH"
 [[dependencies."${mod_id}"]]
 modId = "ftbquests"
 mandatory = false
-versionRange = "${ftb_quests_version}"
+versionRange = "[1802.3.11,)"
 ordering = "NONE"
 side = "BOTH"
 
