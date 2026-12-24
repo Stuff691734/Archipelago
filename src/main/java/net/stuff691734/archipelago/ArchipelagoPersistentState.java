@@ -125,7 +125,7 @@ public class ArchipelagoPersistentState extends WorldSavedData implements Server
     }
 
     @Override
-    public void setDirty() {
+    public void set_Dirty() {
         this.setDirty(true);
     }
 
