@@ -2,6 +2,7 @@ package net.stuff691734.archipelago.net;
 
 import com.mojang.serialization.Codec;
 import io.netty.buffer.ByteBuf;
+import net.minecraft.nbt.NbtAccounter;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -17,7 +18,7 @@ public record SyncSlotDataPacket(Map<String, String> slotData) implements Custom
     public static Type<SyncSlotDataPacket> TYPE = new Type<>(Identifier.fromNamespaceAndPath(Archipelago.MODID, "sync_slot_data_packet"));
 
     public static StreamCodec<ByteBuf, SyncSlotDataPacket> STREAM_CODEC = StreamCodec.composite(
-            ByteBufCodecs.fromCodec(Codec.unboundedMap(Codec.STRING, Codec.STRING)),
+            ByteBufCodecs.fromCodec(Codec.unboundedMap(Codec.STRING, Codec.STRING), NbtAccounter::defaultQuota),
             SyncSlotDataPacket::slotData,
             SyncSlotDataPacket::new
     );
